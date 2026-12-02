@@ -1,28 +1,17 @@
-# Tiny Checkers Engine
+# tiny-checkers-01
 
-A checkers (8x8 English draughts, OpenSpiel dialect) engine in 4 KB of
-Python 3.13, standard library only. Entry for make.fun bounty
-`tiny-checkers-01-run-20261201`.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/RainyEstate/tiny-checkers-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/RainyEstate/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-## Design
+A checkers engine in 4 KB of Python: 32-square bitboards, negamax alpha-beta with iterative deepening under a fixed 16,000-node budget per move, transposition table and history heuristic. Deterministic — no clock, no randomness.
 
-- 32-square bitboards (`bm`, `bk`, `wm`, `wk` as Python ints)
-- Negamax alpha-beta with iterative deepening (depth 2–12) under one
-  fixed 10,000-node budget per move — deterministic, no clock, no
-  unseeded randomness
-- Transposition table, TT/capture/promotion move ordering, capture
-  extension at depth 0
-- Evaluation: man 100 / king 200, piece-square tables (men advance,
-  kings centralise), endgame amplification at 8 pieces or fewer
-- Compulsory captures, multi-jumps with the same piece, crowning ends
-  the move — move generation verified against the live env (98
-  positions, 0 mismatches)
+## Run it
 
-## Files
+```sh
+python3.13 main.py
+```
 
-- `main.py` — the entry (kit-compressed from the readable source)
-- `LICENSE` — MIT
+---
 
-## License
-
-MIT — see `LICENSE`.
+<sub>Entered on [make.fun](https://make.fun/?ref=xvwhjkra&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
